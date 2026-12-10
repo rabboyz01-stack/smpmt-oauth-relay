@@ -10,31 +10,35 @@
   <meta property="og:type" content="article" />
   <meta property="og:title" content="User Data Deletion — SMPMT Multi-Handle Video Publishing Tool" />
   <meta property="og:url" content="https://smpmt.nx.kg/data-deletion/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    :root { --bg:#0b1120; --surface:#111827; --border:#263248; --text:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --accent-2:#818cf8; }
+    :root { --primary:#6366F1; --primary-dark:#4F46E5; --accent:#059669; --bg:#F5F3FF; --fg:#1E1B4B; --card:#FFFFFF; --muted:#EBEFF9; --muted-fg:#475569; --border:#E0E7FF; }
     * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif; background:var(--bg); color:var(--text); line-height:1.7; }
-    a { color:var(--accent); text-decoration:none; }
+    body { margin:0; font-family:"Plus Jakarta Sans","Noto Sans Bengali",system-ui,sans-serif; background:var(--bg); color:var(--fg); line-height:1.7; font-size:16px; }
+    a { color:var(--primary-dark); text-decoration:none; }
     a:hover { text-decoration:underline; }
-    .container { max-width:900px; margin:0 auto; padding:0 20px; }
-    header { background:rgba(11,17,32,0.9); border-bottom:1px solid var(--border); position:sticky; top:0; backdrop-filter:blur(10px); }
-    .nav { display:flex; align-items:center; justify-content:space-between; gap:14px; min-height:62px; flex-wrap:wrap; padding:8px 0; }
-    .brand { font-weight:700; color:var(--text); }
-    .nav-links { display:flex; gap:16px; flex-wrap:wrap; font-size:0.9rem; }
-    .nav-links a { color:var(--muted); }
-    .lang-switch { display:inline-flex; border:1px solid var(--border); border-radius:8px; overflow:hidden; background:var(--surface); }
-    .lang-btn { border:0; background:transparent; color:var(--muted); padding:6px 12px; font-size:0.84rem; font-weight:600; cursor:pointer; }
-    .lang-btn.active { background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:#0b1120; }
+    .container { max-width:920px; margin:0 auto; padding:0 20px; }
+    header { background:rgba(255,255,255,0.9); border-bottom:1px solid var(--border); position:sticky; top:0; backdrop-filter:blur(12px); }
+    .nav { display:flex; align-items:center; justify-content:space-between; gap:14px; min-height:64px; flex-wrap:wrap; padding:8px 0; }
+    .brand { display:inline-flex; align-items:center; gap:8px; font-weight:800; color:var(--fg); font-size:1.1rem; }
+    .nav-links { display:flex; gap:18px; flex-wrap:wrap; font-size:0.92rem; font-weight:600; }
+    .nav-links a { color:var(--muted-fg); }
+    .nav-links a:hover { color:var(--primary-dark); text-decoration:none; }
+    .lang-switch { display:inline-flex; border:1px solid var(--border); border-radius:10px; overflow:hidden; background:var(--muted); padding:3px; }
+    .lang-btn { border:0; background:transparent; color:var(--muted-fg); padding:6px 14px; font-size:0.84rem; font-weight:700; cursor:pointer; border-radius:7px; }
+    .lang-btn.active { background:var(--card); color:var(--primary-dark); box-shadow:0 2px 6px rgba(30,27,75,0.08); }
     [data-active-lang="en"] .bn { display:none; }
     [data-active-lang="bn"] .en { display:none; }
     main { padding:40px 0 56px; }
-    .doc { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:30px; }
-    h1 { margin-top:0; font-size:1.9rem; }
-    h2 { margin-top:26px; font-size:1.22rem; color:var(--accent); }
-    p, li { color:var(--muted); font-size:0.96rem; }
-    .meta { font-size:0.86rem; color:var(--muted); margin-bottom:20px; }
-    footer { border-top:1px solid var(--border); padding:24px 0; color:var(--muted); font-size:0.88rem; }
-    .footer-row { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+    .doc { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:34px; box-shadow:0 10px 30px rgba(30,27,75,0.06); }
+    h1 { margin-top:0; font-size:1.95rem; font-weight:800; letter-spacing:-0.02em; }
+    h2 { margin-top:28px; font-size:1.2rem; font-weight:700; color:var(--primary-dark); }
+    p, li { color:var(--muted-fg); font-size:0.97rem; }
+    .meta { font-size:0.88rem; color:var(--muted-fg); margin-bottom:22px; padding-bottom:14px; border-bottom:1px solid var(--border); }
+    footer { background:var(--card); border-top:1px solid var(--border); padding:24px 0; color:var(--muted-fg); font-size:0.9rem; }
+    .footer-row { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-weight:600; }
   </style>
 </head>
 <body>
