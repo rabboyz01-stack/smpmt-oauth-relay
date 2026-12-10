@@ -11,6 +11,9 @@
   <meta property="og:title" content="SMPMT — Multi-Handle Video Publishing Tool" />
   <meta property="og:description" content="Publish videos simultaneously to multiple Facebook, Instagram, YouTube, and TikTok handles with smart folder bulk upload, platform metadata, and first-comment automation." />
   <meta property="og:url" content="https://smpmt.nx.kg/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -24,129 +27,204 @@
   </script>
   <style>
     :root {
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-2: #172033;
-      --border: #263248;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #818cf8;
-      --ok: #34d399;
+      --color-primary: #6366F1;
+      --color-primary-dark: #4F46E5;
+      --color-secondary: #818CF8;
+      --color-accent: #059669;
+      --color-accent-hover: #047857;
+      --color-background: #F5F3FF;
+      --color-foreground: #1E1B4B;
+      --color-card: #FFFFFF;
+      --color-muted: #EBEFF9;
+      --color-muted-foreground: #475569;
+      --color-border: #E0E7FF;
+      --shadow-sm: 0 2px 8px rgba(30, 27, 75, 0.05);
+      --shadow-md: 0 12px 32px rgba(99, 102, 241, 0.10);
+      --shadow-lg: 0 20px 48px rgba(30, 27, 75, 0.10);
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif;
-      background: radial-gradient(1200px 600px at 15% -10%, rgba(56,189,248,0.12), transparent),
-                  radial-gradient(900px 500px at 90% 0%, rgba(129,140,248,0.12), transparent),
-                  var(--bg);
-      color: var(--text);
+      font-family: "Plus Jakarta Sans", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(900px 420px at 10% -5%, rgba(99, 102, 241, 0.14), transparent 70%),
+        radial-gradient(800px 380px at 92% 4%, rgba(5, 150, 105, 0.10), transparent 70%),
+        var(--color-background);
+      color: var(--color-foreground);
       line-height: 1.65;
+      font-size: 16px;
     }
-    a { color: var(--accent); text-decoration: none; }
+    a { color: var(--color-primary-dark); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; border-radius: 6px; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
     header {
-      position: sticky; top: 0; z-index: 20;
-      backdrop-filter: blur(12px);
-      background: rgba(11,17,32,0.85);
-      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--color-border);
     }
     .nav {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 16px; min-height: 64px; flex-wrap: wrap; padding: 10px 0;
+      gap: 16px; min-height: 68px; flex-wrap: wrap; padding: 10px 0;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; color: var(--text); }
-    .nav-links { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-size: 0.92rem; }
-    .nav-links a { color: var(--muted); }
-    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-weight: 800; font-size: 1.15rem; color: var(--color-foreground); letter-spacing: -0.02em;
+    }
+    .nav-links { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; font-size: 0.94rem; font-weight: 600; }
+    .nav-links a { color: var(--color-muted-foreground); transition: color 200ms ease; }
+    .nav-links a:hover { color: var(--color-primary-dark); text-decoration: none; }
     .lang-switch {
-      display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
-      background: var(--surface);
+      display: inline-flex; border: 1px solid var(--color-border); border-radius: 10px;
+      overflow: hidden; background: var(--color-muted); padding: 3px;
     }
     .lang-btn {
-      border: 0; background: transparent; color: var(--muted); padding: 6px 12px;
-      font-size: 0.85rem; font-weight: 600; cursor: pointer;
+      border: 0; background: transparent; color: var(--color-muted-foreground);
+      padding: 6px 14px; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+      border-radius: 7px; transition: all 200ms ease; min-height: 36px;
     }
-    .lang-btn.active { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #0b1120; }
+    .lang-btn.active { background: var(--color-card); color: var(--color-primary-dark); box-shadow: var(--shadow-sm); }
     [data-active-lang="en"] .bn { display: none; }
     [data-active-lang="bn"] .en { display: none; }
-    .hero { padding: 64px 0 40px; text-align: center; }
-    .badge {
+
+    /* Hero */
+    .hero { padding: 64px 0 44px; text-align: center; }
+    .pill-badge {
       display: inline-flex; align-items: center; gap: 8px;
-      padding: 6px 14px; border-radius: 999px;
-      background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.3);
-      color: var(--accent); font-size: 0.85rem; font-weight: 600; margin-bottom: 18px;
+      padding: 7px 16px; border-radius: 999px;
+      background: #EEF2FF; border: 1px solid #C7D2FE;
+      color: var(--color-primary-dark); font-size: 0.86rem; font-weight: 700;
+      margin-bottom: 20px;
     }
-    h1 { font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.2; margin: 0 auto 16px; max-width: 820px; }
-    .lead { color: var(--muted); font-size: 1.08rem; max-width: 760px; margin: 0 auto 28px; }
+    h1 {
+      font-size: clamp(2rem, 4.3vw, 3.25rem); font-weight: 800; line-height: 1.15;
+      letter-spacing: -0.025em; margin: 0 auto 18px; max-width: 860px; color: var(--color-foreground);
+    }
+    .lead {
+      color: var(--color-muted-foreground); font-size: 1.1rem; max-width: 780px; margin: 0 auto 28px;
+    }
+    .cta-row { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-bottom: 36px; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+      background: var(--color-accent); color: #FFFFFF; font-weight: 700;
+      padding: 13px 24px; border-radius: 12px; font-size: 0.98rem;
+      box-shadow: 0 8px 20px rgba(5, 150, 105, 0.25); transition: transform 200ms ease, background 200ms ease;
+    }
+    .btn-primary:hover { background: var(--color-accent-hover); transform: translateY(-2px); text-decoration: none; }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+      background: var(--color-card); color: var(--color-foreground); font-weight: 700;
+      padding: 13px 24px; border-radius: 12px; font-size: 0.98rem;
+      border: 1px solid var(--color-border); box-shadow: var(--shadow-sm);
+      transition: transform 200ms ease, border-color 200ms ease;
+    }
+    .btn-secondary:hover { border-color: var(--color-primary); transform: translateY(-2px); text-decoration: none; }
+
     .hero-stats {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 14px; max-width: 820px; margin: 32px auto 0;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 16px; max-width: 900px; margin: 0 auto;
     }
     .stat {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+      background: var(--color-card); border: 1px solid var(--color-border);
+      border-radius: 14px; padding: 18px; box-shadow: var(--shadow-sm);
     }
-    .stat strong { display: block; font-size: 1.35rem; color: var(--accent); }
-    .stat span { font-size: 0.88rem; color: var(--muted); }
-    section { padding: 48px 0; }
-    .section-title { font-size: 1.65rem; margin: 0 0 10px; }
-    .section-sub { color: var(--muted); margin: 0 0 28px; max-width: 760px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+    .stat strong { display: block; font-size: 1.35rem; font-weight: 800; color: var(--color-primary-dark); }
+    .stat span { font-size: 0.88rem; color: var(--color-muted-foreground); font-weight: 500; }
+
+    /* Sections */
+    section { padding: 52px 0; }
+    .section-kicker {
+      font-size: 0.82rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--color-primary-dark); margin-bottom: 8px;
+    }
+    .section-title { font-size: clamp(1.5rem, 2.8vw, 2.05rem); font-weight: 800; margin: 0 0 10px; letter-spacing: -0.02em; }
+    .section-sub { color: var(--color-muted-foreground); margin: 0 0 30px; max-width: 760px; font-size: 1.02rem; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 22px; }
     .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 22px;
+      background: var(--color-card); border: 1px solid var(--color-border);
+      border-radius: 16px; padding: 26px; box-shadow: var(--shadow-sm);
+      transition: transform 250ms ease, box-shadow 250ms ease, border-color 250ms ease;
     }
+    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: #C7D2FE; }
     .icon-box {
-      width: 42px; height: 42px; border-radius: 10px;
+      width: 46px; height: 46px; border-radius: 12px;
       display: inline-flex; align-items: center; justify-content: center;
-      background: rgba(56,189,248,0.12); color: var(--accent); margin-bottom: 14px;
+      background: #EEF2FF; color: var(--color-primary-dark); margin-bottom: 16px;
     }
-    .card h3 { margin: 0 0 8px; font-size: 1.12rem; }
-    .card p, .card li { color: var(--muted); font-size: 0.95rem; }
-    .card ul { padding-left: 18px; margin: 10px 0 0; }
-    .diagram-wrap {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-      padding: 20px; overflow-x: auto;
+    .icon-box.green { background: #ECFDF5; color: var(--color-accent); }
+    .icon-box.amber { background: #FFFBEB; color: #D97706; }
+    .card h3 { margin: 0 0 10px; font-size: 1.15rem; font-weight: 700; }
+    .card p, .card li { color: var(--color-muted-foreground); font-size: 0.96rem; }
+    .card ul { padding-left: 18px; margin: 12px 0 0; }
+    .card li + li { margin-top: 8px; }
+
+    /* Diagram Container */
+    .diagram-card {
+      background: var(--color-card); border: 1px solid var(--color-border);
+      border-radius: 20px; padding: 24px; box-shadow: var(--shadow-lg); overflow-x: auto;
     }
-    .diagram-wrap svg { width: 100%; min-width: 720px; height: auto; display: block; }
-    .platform-table {
-      width: 100%; border-collapse: collapse; background: var(--surface);
-      border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+    .diagram-card svg { width: 100%; min-width: 760px; height: auto; display: block; }
+
+    /* Table */
+    .table-wrap {
+      background: var(--color-card); border: 1px solid var(--color-border);
+      border-radius: 16px; overflow-x: auto; box-shadow: var(--shadow-sm);
     }
+    .platform-table { width: 100%; border-collapse: collapse; min-width: 620px; }
     .platform-table th, .platform-table td {
-      padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.94rem;
+      padding: 15px 18px; text-align: left; border-bottom: 1px solid var(--color-border); font-size: 0.95rem;
     }
-    .platform-table th { background: var(--surface-2); color: var(--text); }
-    .platform-table td { color: var(--muted); }
-    .pill-ok { color: var(--ok); font-weight: 600; }
-    .pill-no { color: #f87171; font-weight: 600; }
+    .platform-table th { background: var(--color-muted); color: var(--color-foreground); font-weight: 700; }
+    .platform-table tr:last-child td { border-bottom: 0; }
+    .platform-table td { color: var(--color-muted-foreground); }
+    .tag-ok {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #ECFDF5; color: #047857; padding: 4px 10px; border-radius: 999px; font-size: 0.84rem; font-weight: 700;
+    }
+    .tag-no {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #FEF2F2; color: #B91C1C; padding: 4px 10px; border-radius: 999px; font-size: 0.84rem; font-weight: 700;
+    }
+
+    /* Reveal animation */
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity 420ms ease, transform 420ms ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .btn-primary, .btn-secondary, .card { transition: none; }
+    }
+
     footer {
-      border-top: 1px solid var(--border); padding: 32px 0; margin-top: 24px;
-      color: var(--muted); font-size: 0.9rem;
+      background: var(--color-card); border-top: 1px solid var(--color-border);
+      padding: 32px 0; margin-top: 32px; color: var(--color-muted-foreground); font-size: 0.92rem;
     }
     .footer-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
-    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .footer-links { display: flex; gap: 20px; flex-wrap: wrap; font-weight: 600; }
   </style>
 </head>
 <body>
   <header>
     <div class="container nav">
       <a href="/" class="brand">
-        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-          <rect width="28" height="28" rx="7" fill="url(#smpmtGrad)"/>
-          <path d="M9 8.5L20 14L9 19.5V8.5Z" fill="#0b1120"/>
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="9" fill="url(#smpmtBrand)"/>
+          <path d="M11 9.5L23 16L11 22.5V9.5Z" fill="#FFFFFF"/>
           <defs>
-            <linearGradient id="smpmtGrad" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#38bdf8"/><stop offset="1" stop-color="#818cf8"/>
+            <linearGradient id="smpmtBrand" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#6366F1"/><stop offset="1" stop-color="#059669"/>
             </linearGradient>
           </defs>
         </svg>
         <span>SMPMT</span>
       </a>
       <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#workflow"><span class="en">Workflow</span><span class="bn">ওয়ার্কফ্লো</span></a>
         <a href="#features"><span class="en">Features</span><span class="bn">ফিচারসমূহ</span></a>
         <a href="#bulk-upload"><span class="en">Bulk Upload</span><span class="bn">বাল্ক আপলোড</span></a>
         <a href="#platforms"><span class="en">Platforms</span><span class="bn">প্ল্যাটফর্ম</span></a>
@@ -163,111 +241,152 @@
 
   <main class="container">
     <section class="hero">
-      <div class="badge">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <div class="pill-badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
           <polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
         </svg>
         <span class="en">Multi-Handle Video Publishing Tool</span>
         <span class="bn">মাল্টি-হ্যান্ডেল ভিডিও পাবলিশিং টুল</span>
       </div>
       <h1>
-        <span class="en">Publish Videos to Every Social Handle From One Place</span>
-        <span class="bn">এক জায়গা থেকেই সব সোশ্যাল হ্যান্ডেলে ভিডিও পাবলিশ করুন</span>
+        <span class="en">One Workspace to Publish Videos Across Every Social Handle</span>
+        <span class="bn">এক জায়গা থেকেই সব সোশ্যাল হ্যান্ডেলে একসাথে ভিডিও পাবলিশ করুন</span>
       </h1>
       <p class="lead">
-        <span class="en">Stop switching between Meta Business Suite, Creator Studio, YouTube Studio, and TikTok Studio. SMPMT lets you upload once and publish simultaneously across multiple Facebook Pages, Instagram accounts, YouTube channels, and TikTok handles—with platform-ready captions, tags, thumbnails, and first comments.</span>
-        <span class="bn">বারবার Meta Business Suite, Creator Studio, YouTube Studio আর TikTok Studio আলাদাভাবে খোলার ঝামেলা আর নয়। SMPMT দিয়ে এক জায়গা থেকেই একসাথে একাধিক Facebook পেজ, Instagram অ্যাকাউন্ট, YouTube চ্যানেল এবং TikTok হ্যান্ডেলে ভিডিও পাবলিশ করুন—প্রতিটি প্ল্যাটফর্মের জন্য আলাদা ক্যাপশন, টাইটেল, ট্যাগ, থাম্বনেইল এবং ফার্স্ট কমেন্টসহ।</span>
+        <span class="en">Stop opening Meta Business Suite, Creator Studio, YouTube Studio, and TikTok Studio one by one. SMPMT lets you upload once and publish simultaneously across multiple Facebook Pages, Instagram accounts, YouTube channels, and TikTok handles—with custom captions, titles, tags, thumbnails, and first comments.</span>
+        <span class="bn">আলাদাভাবে Meta Business Suite, Creator Studio, YouTube Studio আর TikTok Studio-তে ঢোকার দিন শেষ। SMPMT দিয়ে একবার আপলোড করেই একসাথে একাধিক Facebook পেজ, Instagram অ্যাকাউন্ট, YouTube চ্যানেল এবং TikTok হ্যান্ডেলে ভিডিও পাবলিশ করুন—প্রতিটি প্ল্যাটফর্মের জন্য আলাদা ক্যাপশন, টাইটেল, ট্যাগ, থাম্বনেইল এবং ফার্স্ট কমেন্টসহ।</span>
       </p>
+      <div class="cta-row">
+        <a href="#workflow" class="btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor"/></svg>
+          <span class="en">See How It Works</span>
+          <span class="bn">কীভাবে কাজ করে দেখুন</span>
+        </a>
+        <a href="#bulk-upload" class="btn-secondary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          <span class="en">Explore Smart Bulk Upload</span>
+          <span class="bn">স্মার্ট বাল্ক আপলোড দেখুন</span>
+        </a>
+      </div>
+
       <div class="hero-stats">
         <div class="stat">
-          <strong>4</strong>
-          <span class="en">Major Video Platforms</span>
-          <span class="bn">প্রধান ভিডিও প্ল্যাটফর্ম</span>
+          <strong>4 Platforms</strong>
+          <span class="en">Facebook, Instagram, YouTube &amp; TikTok</span>
+          <span class="bn">Facebook, Instagram, YouTube ও TikTok</span>
         </div>
         <div class="stat">
           <strong>Multi-Handle</strong>
-          <span class="en">2–3+ Accounts Per Platform</span>
-          <span class="bn">প্রতি প্ল্যাটফর্মে একাধিক অ্যাকাউন্ট</span>
+          <span class="en">Publish to 2–3+ accounts per platform at once</span>
+          <span class="bn">প্রতি প্ল্যাটফর্মে একাধিক অ্যাকাউন্টে একসাথে</span>
         </div>
         <div class="stat">
-          <strong>2 Modes</strong>
-          <span class="en">Single &amp; Master Folder Bulk</span>
-          <span class="bn">সিঙ্গেল ও মাস্টার ফোল্ডার বাল্ক</span>
+          <strong>2 Folder Modes</strong>
+          <span class="en">Single Content Folder &amp; Master Folder</span>
+          <span class="bn">সিঙ্গেল কন্টেন্ট ও মাস্টার ফোল্ডার মোড</span>
         </div>
         <div class="stat">
           <strong>Auto 16:9 / 9:16</strong>
-          <span class="en">Video &amp; Thumbnail Routing</span>
-          <span class="bn">ভিডিও ও থাম্বনেইল অটো-পিকিং</span>
+          <span class="en">Instant video &amp; thumbnail aspect matching</span>
+          <span class="bn">অটোমেটিক ভিডিও ও থাম্বনেইল ম্যাচিং</span>
         </div>
       </div>
     </section>
 
-    <section id="workflow">
+    <section id="workflow" class="reveal">
+      <div class="section-kicker">
+        <span class="en">Visual Pipeline</span><span class="bn">ভিজ্যুয়াল ওয়ার্কফ্লো</span>
+      </div>
       <h2 class="section-title">
-        <span class="en">How SMPMT Multi-Handle Publishing Works</span>
-        <span class="bn">SMPMT মাল্টি-হ্যান্ডেল পাবলিশিং যেভাবে কাজ করে</span>
+        <span class="en">From Local Folder to Multi-Handle Delivery in One Flow</span>
+        <span class="bn">ফোল্ডার সিলেক্ট থেকে সব হ্যান্ডেলে পাবলিশিং—একটি সহজ প্রবাহে</span>
       </h2>
       <p class="section-sub">
-        <span class="en">From local folder selection to simultaneous multi-account delivery—automated aspect matching keeps landscape and portrait videos paired with the right thumbnails.</span>
-        <span class="bn">ফোল্ডার সিলেক্ট করা থেকে শুরু করে একসাথে একাধিক অ্যাকাউন্টে ডেলিভারি—অটোমেটিক অ্যাসপেক্ট-রেশিও ম্যাচিং ল্যান্ডস্কেপ ও পোর্ট্রেট ভিডিওর সাথে সঠিক থাম্বনেইল মিলিয়ে নেয়।</span>
+        <span class="en">SMPMT inspects your folder structure, separates landscape (16:9) and portrait (9:16) videos with matching thumbnails, and dispatches every handle simultaneously.</span>
+        <span class="bn">SMPMT আপনার ফোল্ডার স্ক্যান করে ল্যান্ডস্কেপ (১৬:৯) ও পোর্ট্রেট (৯:১৬) ভিডিও এবং ম্যাচিং থাম্বনেইল আলাদা করে একসাথে সব হ্যান্ডেলে পাঠিয়ে দেয়।</span>
       </p>
-      <div class="diagram-wrap">
-        <svg viewBox="0 0 920 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SMPMT Bulk Folder to Multi-Handle Publishing Workflow">
-          <rect x="10" y="30" width="200" height="200" rx="14" fill="#172033" stroke="#38bdf8" stroke-width="1.5"/>
-          <text x="110" y="65" fill="#38bdf8" font-size="13" font-weight="700" text-anchor="middle">1. FOLDER INPUT</text>
-          <rect x="28" y="84" width="164" height="54" rx="8" fill="#111827" stroke="#263248"/>
-          <text x="110" y="108" fill="#f1f5f9" font-size="12" font-weight="600" text-anchor="middle">Single Content Folder</text>
-          <text x="110" y="125" fill="#94a3b8" font-size="10.5" text-anchor="middle">16:9 + 9:16 + Thumbnails</text>
-          <rect x="28" y="152" width="164" height="54" rx="8" fill="#111827" stroke="#263248"/>
-          <text x="110" y="176" fill="#f1f5f9" font-size="12" font-weight="600" text-anchor="middle">Master Folder</text>
-          <text x="110" y="193" fill="#94a3b8" font-size="10.5" text-anchor="middle">Batch Subfolders Queue</text>
+      <div class="diagram-card">
+        <svg viewBox="0 0 940 280" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SMPMT Multi-Handle Video Publishing Diagram">
+          <defs>
+            <linearGradient id="cardGrad1" x1="0" y1="0" x2="210" y2="220" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#EEF2FF"/><stop offset="1" stop-color="#FFFFFF"/>
+            </linearGradient>
+            <linearGradient id="cardGrad2" x1="270" y1="0" x2="490" y2="220" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#F5F3FF"/><stop offset="1" stop-color="#FFFFFF"/>
+            </linearGradient>
+            <linearGradient id="cardGrad3" x1="550" y1="0" x2="920" y2="250" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#ECFDF5"/><stop offset="1" stop-color="#FFFFFF"/>
+            </linearGradient>
+          </defs>
 
-          <path d="M215 130H258" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 3"/>
-          <polygon points="258,125 268,130 258,135" fill="#38bdf8"/>
+          <!-- Stage 1 -->
+          <rect x="12" y="24" width="210" height="232" rx="16" fill="url(#cardGrad1)" stroke="#6366F1" stroke-width="1.6"/>
+          <text x="117" y="54" fill="#4F46E5" font-size="12.5" font-weight="800" text-anchor="middle">1. FOLDER INPUT</text>
+          <rect x="28" y="72" width="178" height="72" rx="10" fill="#FFFFFF" stroke="#C7D2FE"/>
+          <text x="117" y="98" fill="#1E1B4B" font-size="12.5" font-weight="700" text-anchor="middle">Single Content Folder</text>
+          <text x="117" y="117" fill="#475569" font-size="11" text-anchor="middle">16:9 + 9:16 Videos</text>
+          <text x="117" y="132" fill="#475569" font-size="11" text-anchor="middle">+ Both Thumbnails</text>
 
-          <rect x="272" y="30" width="210" height="200" rx="14" fill="#172033" stroke="#818cf8" stroke-width="1.5"/>
-          <text x="377" y="65" fill="#818cf8" font-size="13" font-weight="700" text-anchor="middle">2. SMART ROUTING</text>
-          <rect x="292" y="86" width="170" height="44" rx="8" fill="#111827" stroke="#263248"/>
-          <text x="377" y="106" fill="#34d399" font-size="11.5" font-weight="600" text-anchor="middle">Auto Aspect Detection</text>
-          <text x="377" y="121" fill="#94a3b8" font-size="10.5" text-anchor="middle">Landscape 16:9 &amp; Portrait 9:16</text>
-          <rect x="292" y="144" width="170" height="62" rx="8" fill="#111827" stroke="#263248"/>
-          <text x="377" y="166" fill="#f1f5f9" font-size="11.5" font-weight="600" text-anchor="middle">Platform Metadata</text>
-          <text x="377" y="182" fill="#94a3b8" font-size="10.5" text-anchor="middle">Titles, Captions, Tags</text>
-          <text x="377" y="197" fill="#94a3b8" font-size="10.5" text-anchor="middle">+ First Comment Rules</text>
+          <rect x="28" y="160" width="178" height="76" rx="10" fill="#FFFFFF" stroke="#C7D2FE"/>
+          <text x="117" y="186" fill="#1E1B4B" font-size="12.5" font-weight="700" text-anchor="middle">Master Folder</text>
+          <text x="117" y="205" fill="#475569" font-size="11" text-anchor="middle">Multiple Content Subfolders</text>
+          <text x="117" y="220" fill="#059669" font-size="11" font-weight="700" text-anchor="middle">Auto Batch Queue</text>
 
-          <path d="M487 130H530" stroke="#818cf8" stroke-width="2" stroke-dasharray="4 3"/>
-          <polygon points="530,125 540,130 530,135" fill="#818cf8"/>
+          <!-- Arrow 1 -->
+          <path d="M226 140H268" stroke="#6366F1" stroke-width="2.2" stroke-dasharray="5 3"/>
+          <polygon points="268,134 280,140 268,146" fill="#6366F1"/>
 
-          <rect x="544" y="18" width="366" height="224" rx="14" fill="#172033" stroke="#34d399" stroke-width="1.5"/>
-          <text x="727" y="48" fill="#34d399" font-size="13" font-weight="700" text-anchor="middle">3. SIMULTANEOUS MULTI-HANDLE DELIVERY</text>
+          <!-- Stage 2 -->
+          <rect x="284" y="24" width="216" height="232" rx="16" fill="url(#cardGrad2)" stroke="#818CF8" stroke-width="1.6"/>
+          <text x="392" y="54" fill="#4F46E5" font-size="12.5" font-weight="800" text-anchor="middle">2. SMART ROUTING</text>
+          <rect x="302" y="72" width="180" height="72" rx="10" fill="#FFFFFF" stroke="#C7D2FE"/>
+          <text x="392" y="98" fill="#059669" font-size="12.5" font-weight="700" text-anchor="middle">Auto Aspect Picker</text>
+          <text x="392" y="117" fill="#475569" font-size="11" text-anchor="middle">Landscape 16:9 -&gt; YT / FB</text>
+          <text x="392" y="132" fill="#475569" font-size="11" text-anchor="middle">Portrait 9:16 -&gt; IG / TikTok</text>
 
-          <rect x="562" y="64" width="160" height="72" rx="9" fill="#111827" stroke="#263248"/>
-          <text x="642" y="88" fill="#f1f5f9" font-size="12" font-weight="700" text-anchor="middle">Facebook (2-3+ Pages)</text>
-          <text x="642" y="106" fill="#94a3b8" font-size="10.5" text-anchor="middle">Caption + Thumbnail</text>
-          <text x="642" y="122" fill="#34d399" font-size="10.5" text-anchor="middle">First Comment: Yes</text>
+          <rect x="302" y="160" width="180" height="76" rx="10" fill="#FFFFFF" stroke="#C7D2FE"/>
+          <text x="392" y="186" fill="#1E1B4B" font-size="12.5" font-weight="700" text-anchor="middle">Per-Platform Fields</text>
+          <text x="392" y="205" fill="#475569" font-size="11" text-anchor="middle">Titles, Captions, Tags</text>
+          <text x="392" y="220" fill="#475569" font-size="11" text-anchor="middle">+ First Comment Support</text>
 
-          <rect x="734" y="64" width="160" height="72" rx="9" fill="#111827" stroke="#263248"/>
-          <text x="814" y="88" fill="#f1f5f9" font-size="12" font-weight="700" text-anchor="middle">Instagram (2-3+ Accts)</text>
-          <text x="814" y="106" fill="#94a3b8" font-size="10.5" text-anchor="middle">Reels / Video + Cover</text>
-          <text x="814" y="122" fill="#34d399" font-size="10.5" text-anchor="middle">First Comment: Yes</text>
+          <!-- Arrow 2 -->
+          <path d="M504 140H546" stroke="#059669" stroke-width="2.2" stroke-dasharray="5 3"/>
+          <polygon points="546,134 558,140 546,146" fill="#059669"/>
 
-          <rect x="562" y="150" width="160" height="72" rx="9" fill="#111827" stroke="#263248"/>
-          <text x="642" y="174" fill="#f1f5f9" font-size="12" font-weight="700" text-anchor="middle">YouTube (2-3+ Channels)</text>
-          <text x="642" y="192" fill="#94a3b8" font-size="10.5" text-anchor="middle">Title, Desc, Tags, Thumb</text>
-          <text x="642" y="208" fill="#34d399" font-size="10.5" text-anchor="middle">First Comment: Yes</text>
+          <!-- Stage 3 -->
+          <rect x="562" y="14" width="366" height="252" rx="16" fill="url(#cardGrad3)" stroke="#059669" stroke-width="1.6"/>
+          <text x="745" y="44" fill="#047857" font-size="12.5" font-weight="800" text-anchor="middle">3. MULTI-HANDLE PUBLISHING</text>
 
-          <rect x="734" y="150" width="160" height="72" rx="9" fill="#111827" stroke="#263248"/>
-          <text x="814" y="174" fill="#f1f5f9" font-size="12" font-weight="700" text-anchor="middle">TikTok (2-3+ Handles)</text>
-          <text x="814" y="192" fill="#94a3b8" font-size="10.5" text-anchor="middle">Direct Video + Caption</text>
-          <text x="814" y="208" fill="#94a3b8" font-size="10.5" text-anchor="middle">First Comment: N/A (API)</text>
+          <rect x="580" y="62" width="158" height="84" rx="12" fill="#FFFFFF" stroke="#A7F3D0"/>
+          <text x="659" y="88" fill="#1E1B4B" font-size="12.5" font-weight="700" text-anchor="middle">Facebook (2-3+ Pages)</text>
+          <text x="659" y="108" fill="#475569" font-size="11" text-anchor="middle">Caption + Thumbnail</text>
+          <text x="659" y="127" fill="#059669" font-size="11" font-weight="700" text-anchor="middle">First Comment: Yes</text>
+
+          <rect x="752" y="62" width="158" height="84" rx="12" fill="#FFFFFF" stroke="#A7F3D0"/>
+          <text x="831" y="88" fill="#1E1B4B" font-size="12.5" font-weight="700" text-anchor="middle">Instagram (2-3+ Accts)</text>
+          <text x="831" y="108" fill="#475569" font-size="11" text-anchor="middle">Reels / Video + Cover</text>
+          <text x="831" y="127" fill="#059669" font-size="11" font-weight="700" text-anchor="middle">First Comment: Yes</text>
+
+          <rect x="580" y="162" width="158" height="84" rx="12" fill="#FFFFFF" stroke="#A7F3D0"/>
+          <text x="659" y="188" fill="#1E1B4B" font-size="12.5" font-weight="700" text-anchor="middle">YouTube (2-3+ Channels)</text>
+          <text x="659" y="208" fill="#475569" font-size="11" text-anchor="middle">Title, Desc, Tags, Thumb</text>
+          <text x="659" y="227" fill="#059669" font-size="11" font-weight="700" text-anchor="middle">First Comment: Yes</text>
+
+          <rect x="752" y="162" width="158" height="84" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+          <text x="831" y="188" fill="#1E1B4B" font-size="12.5" font-weight="700" text-anchor="middle">TikTok (2-3+ Handles)</text>
+          <text x="831" y="208" fill="#475569" font-size="11" text-anchor="middle">Direct Video + Caption</text>
+          <text x="831" y="227" fill="#B91C1C" font-size="11" font-weight="600" text-anchor="middle">First Comment: N/A (API)</text>
         </svg>
       </div>
     </section>
 
-    <section id="features">
+    <section id="features" class="reveal">
+      <div class="section-kicker">
+        <span class="en">Why Creators Switch to SMPMT</span><span class="bn">কেন SMPMT ব্যবহার করবেন</span>
+      </div>
       <h2 class="section-title">
-        <span class="en">Built for High-Volume Multi-Platform Creators &amp; Teams</span>
-        <span class="bn">হাই-ভলিউম ক্রিয়েটর ও টিমের জন্য তৈরি</span>
+        <span class="en">No More Tab-Hopping Between 4 Different Studios</span>
+        <span class="bn">৪টি আলাদা স্টুডিওতে বারবার ঢোকার ঝামেলা থেকে মুক্তি</span>
       </h2>
       <div class="grid-3">
         <article class="card">
@@ -279,47 +398,50 @@
             <span class="bn">প্রতি প্ল্যাটফর্মে একাধিক হ্যান্ডেল</span>
           </h3>
           <p>
-            <span class="en">Connect and publish to multiple Facebook Pages, Instagram profiles, YouTube channels, and TikTok accounts in a single workflow—no manual studio switching.</span>
-            <span class="bn">একই ওয়ার্কফ্লো থেকে একাধিক Facebook পেজ, Instagram প্রোফাইল, YouTube চ্যানেল এবং TikTok অ্যাকাউন্টে একসাথে পাবলিশ করুন—আলাদা স্টুডিওতে ঢুকতে হবে না।</span>
+            <span class="en">Push one campaign to 2–3+ Facebook Pages, Instagram accounts, YouTube channels, and TikTok handles simultaneously from a single screen.</span>
+            <span class="bn">এক স্ক্রিন থেকেই একসাথে ২–৩ বা তার বেশি Facebook পেজ, Instagram অ্যাকাউন্ট, YouTube চ্যানেল এবং TikTok হ্যান্ডেলে ভিডিও পাবলিশ করুন।</span>
           </p>
         </article>
         <article class="card">
-          <div class="icon-box">
+          <div class="icon-box green">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
           </div>
           <h3>
-            <span class="en">Rich Metadata &amp; First Comment</span>
+            <span class="en">Full Metadata &amp; First Comment</span>
             <span class="bn">পূর্ণাঙ্গ মেটাডাটা ও ফার্স্ট কমেন্ট</span>
           </h3>
           <p>
-            <span class="en">Set YouTube titles, descriptions, and tags, Facebook &amp; Instagram captions, plus automatic First Comments on Facebook, Instagram, and YouTube.</span>
-            <span class="bn">YouTube-এর টাইটেল, ডেসক্রিপশন ও ট্যাগ, Facebook ও Instagram-এর ক্যাপশন এবং Facebook, Instagram ও YouTube-এ অটোমেটিক ফার্স্ট কমেন্ট সেট করুন।</span>
+            <span class="en">Configure YouTube titles, descriptions, and tags, Facebook &amp; Instagram captions, plus automated First Comments on Facebook, Instagram, and YouTube.</span>
+            <span class="bn">YouTube-এর টাইটেল, ডেসক্রিপশন ও ট্যাগ, Facebook ও Instagram-এর ক্যাপশন এবং Facebook, Instagram ও YouTube-এ অটোমেটিক ফার্স্ট কমেন্ট দিন।</span>
           </p>
         </article>
         <article class="card">
-          <div class="icon-box">
+          <div class="icon-box amber">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
           </div>
           <h3>
-            <span class="en">Unified Queue &amp; Scheduling</span>
-            <span class="bn">ইউনিফাইড কিউ ও শিডিউলিং</span>
+            <span class="en">Unified Scheduling &amp; Tracking</span>
+            <span class="bn">ইউনিফাইড শিডিউলিং ও ট্র্যাকিং</span>
           </h3>
           <p>
-            <span class="en">Publish immediately or schedule posts across all connected destinations with clear job logs, retries, and centralized analytics tracking.</span>
-            <span class="bn">সাথে সাথে পাবলিশ করুন অথবা সব অ্যাকাউন্টের জন্য শিডিউল করে রাখুন—পরিষ্কার জব লগ ও সেন্ট্রালাইজড অ্যানালিটিক্সসহ।</span>
+            <span class="en">Schedule posts across timezones, monitor live upload progress, inspect execution logs, and track post analytics in one clean dashboard.</span>
+            <span class="bn">সময় অনুযায়ী পোস্ট শিডিউল করুন, লাইভ আপলোড প্রগ্রেস দেখুন এবং একই ড্যাশবোর্ডে সব প্ল্যাটফর্মের অ্যানালিটিক্স ট্র্যাক করুন।</span>
           </p>
         </article>
       </div>
     </section>
 
-    <section id="bulk-upload">
+    <section id="bulk-upload" class="reveal">
+      <div class="section-kicker">
+        <span class="en">Bulk Automation</span><span class="bn">বাল্ক অটোমেশন</span>
+      </div>
       <h2 class="section-title">
-        <span class="en">Smart Bulk Upload &amp; Auto Aspect-Ratio Matching</span>
-        <span class="bn">স্মার্ট বাল্ক আপলোড ও অটো অ্যাসপেক্ট-রেশিও ম্যাচিং</span>
+        <span class="en">2 Flexible Bulk Folder Modes + Auto Aspect Matching</span>
+        <span class="bn">২টি সহজ বাল্ক ফোল্ডার মোড + অটো অ্যাসপেক্ট ম্যাচিং</span>
       </h2>
       <p class="section-sub">
-        <span class="en">Designed to eliminate repetitive file picking. Choose either folder mode depending on how your team organizes video exports.</span>
-        <span class="bn">বারবার আলাদা ফাইল বাছাই করার ঝামেলা কমাতে ২টি ফোল্ডার মোড দেওয়া হয়েছে—আপনার কাজের ধরন অনুযায়ী যেকোনোটি ব্যবহার করতে পারবেন।</span>
+        <span class="en">Organize exports your way—SMPMT reads both single content folders and full master folders, automatically pairing each video orientation with the right thumbnail.</span>
+        <span class="bn">আপনার ভিডিও ফাইল যেভাবেই সাজানো থাকুক না কেন—SMPMT সিঙ্গেল ফোল্ডার ও মাস্টার ফোল্ডার দুইভাবেই কন্টেন্ট পড়ে এবং ভিডিও ও থাম্বনেইল অটো-পিক করে।</span>
       </p>
       <div class="grid-2">
         <div class="card">
@@ -327,83 +449,88 @@
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
           </div>
           <h3>
-            <span class="en">1. Single Content Folder &amp; Master Folder Modes</span>
-            <span class="bn">১. সিঙ্গেল কন্টেন্ট ফোল্ডার এবং মাস্টার ফোল্ডার মোড</span>
+            <span class="en">Single Content Folder &amp; Master Folder</span>
+            <span class="bn">সিঙ্গেল কন্টেন্ট ফোল্ডার ও মাস্টার ফোল্ডার</span>
           </h3>
           <ul>
             <li>
-              <span class="en"><strong>Single Content Folder:</strong> Select one folder containing all video variants and thumbnails for a single release.</span>
-              <span class="bn"><strong>সিঙ্গেল কন্টেন্ট ফোল্ডার:</strong> একটি নির্দিষ্ট ফোল্ডার সিলেক্ট করলেই তার ভেতরের সব ভিডিও ও থাম্বনেইল ধরে নেবে।</span>
+              <span class="en"><strong>Single Content Folder:</strong> Point to one folder containing all files for a single post—SMPMT loads every variant automatically.</span>
+              <span class="bn"><strong>সিঙ্গেল কন্টেন্ট ফোল্ডার:</strong> একটি নির্দিষ্ট ফোল্ডার দেখিয়ে দিলেই তার ভেতরের সব ভিডিও ও থাম্বনেইল সাথে সাথে লোড হয়ে যায়।</span>
             </li>
             <li>
-              <span class="en"><strong>Master Folder:</strong> Select one parent Master Folder containing multiple content subfolders—SMPMT queues every content item in batch.</span>
-              <span class="bn"><strong>মাস্টার ফোল্ডার:</strong> একটি মাস্টার ফোল্ডারের ভেতরে অনেকগুলো আলাদা কন্টেন্ট ফোল্ডার থাকলে এক ক্লিকেই সবগুলো ব্যাচ হিসেবে আপলোড হয়ে যাবে।</span>
+              <span class="en"><strong>Master Folder:</strong> Point to a parent Master Folder with dozens of content subfolders—SMPMT detects and queues every subfolder in one batch.</span>
+              <span class="bn"><strong>মাস্টার ফোল্ডার:</strong> একটি মাস্টার ফোল্ডারের ভেতরে অনেকগুলো কন্টেন্ট ফোল্ডার থাকলে এক ক্লিকেই সবগুলো ব্যাচ আকারে কিউ হয়ে যায়।</span>
             </li>
           </ul>
         </div>
         <div class="card">
-          <div class="icon-box">
+          <div class="icon-box green">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="13" height="9" rx="2"/><rect x="16" y="4" width="6" height="13" rx="2"/></svg>
           </div>
           <h3>
-            <span class="en">2. Auto-Pick Two Video &amp; Thumbnail Orientations</span>
-            <span class="bn">২. দুই ধরনের ভিডিও ও থাম্বনেইল অটো-পিকিং</span>
+            <span class="en">Auto-Pick 2 Video &amp; Thumbnail Formats</span>
+            <span class="bn">২ ধরনের ভিডিও ও থাম্বনেইল অটো-পিকিং</span>
           </h3>
           <ul>
             <li>
-              <span class="en">Drop both <strong>16:9 landscape</strong> and <strong>9:16 portrait</strong> videos along with both thumbnail sizes into the same folder.</span>
-              <span class="bn">একই ফোল্ডারের ভেতরে <strong>১৬:৯ ল্যান্ডস্কেপ</strong> এবং <strong>৯:১৬ পোর্ট্রেট</strong>—দুই ধরনের ভিডিও ও থাম্বনেইল একসাথে রাখুন।</span>
+              <span class="en">Place both <strong>16:9 Landscape</strong> and <strong>9:16 Portrait</strong> videos along with both thumbnail sizes inside the same folder.</span>
+              <span class="bn">একই ফোল্ডারে <strong>১৬:৯ ল্যান্ডস্কেপ</strong> এবং <strong>৯:১৬ পোর্ট্রেট</strong>—দুই পদের ভিডিও ও দুই পদের থাম্বনেইল রেখে দিন।</span>
             </li>
             <li>
-              <span class="en">SMPMT automatically detects aspect ratios, routes each video to the matching platform format, and pairs each video with its matching-orientation thumbnail.</span>
-              <span class="bn">SMPMT নিজে থেকেই রেশিও চিনে সঠিক প্ল্যাটফর্মে সঠিক ভিডিও পাঠাবে এবং প্রতিটি ভিডিওর সাথে মিল রেখে সঠিক থাম্বনেইল অটো-পিক করবে।</span>
+              <span class="en">SMPMT automatically picks the right video format for each platform and pairs it only with the matching-orientation thumbnail.</span>
+              <span class="bn">SMPMT নিজে থেকেই রেশিও শনাক্ত করে সঠিক প্ল্যাটফর্মে সঠিক ভিডিও এবং মিলিয়ে সঠিক থাম্বনেইল অটো-পিক করে নেবে।</span>
             </li>
           </ul>
         </div>
       </div>
     </section>
 
-    <section id="platforms">
+    <section id="platforms" class="reveal">
+      <div class="section-kicker">
+        <span class="en">Compatibility Matrix</span><span class="bn">প্ল্যাটফর্ম সাপোর্ট</span>
+      </div>
       <h2 class="section-title">
-        <span class="en">Supported Platforms &amp; Capabilities</span>
+        <span class="en">Supported Platforms &amp; Publishing Capabilities</span>
         <span class="bn">সাপোর্টেড প্ল্যাটফর্ম ও সুবিধাসমূহ</span>
       </h2>
-      <table class="platform-table">
-        <thead>
-          <tr>
-            <th><span class="en">Platform</span><span class="bn">প্ল্যাটফর্ম</span></th>
-            <th><span class="en">Multi-Handle</span><span class="bn">মাল্টি-হ্যান্ডেল</span></th>
-            <th><span class="en">Metadata &amp; Media</span><span class="bn">মেটাডাটা ও মিডিয়া</span></th>
-            <th><span class="en">First Comment</span><span class="bn">ফার্স্ট কমেন্ট</span></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Facebook</strong></td>
-            <td class="pill-ok"><span class="en">Multiple Pages</span><span class="bn">একাধিক পেজ</span></td>
-            <td><span class="en">Caption, Video, Custom Thumbnail</span><span class="bn">ক্যাপশন, ভিডিও, কাস্টম থাম্বনেইল</span></td>
-            <td class="pill-ok"><span class="en">Supported</span><span class="bn">সাপোর্টেড</span></td>
-          </tr>
-          <tr>
-            <td><strong>Instagram</strong></td>
-            <td class="pill-ok"><span class="en">Multiple Accounts</span><span class="bn">একাধিক অ্যাকাউন্ট</span></td>
-            <td><span class="en">Caption, Reels/Video, Cover</span><span class="bn">ক্যাপশন, রিলস/ভিডিও, কভার</span></td>
-            <td class="pill-ok"><span class="en">Supported</span><span class="bn">সাপোর্টেড</span></td>
-          </tr>
-          <tr>
-            <td><strong>YouTube</strong></td>
-            <td class="pill-ok"><span class="en">Multiple Channels</span><span class="bn">একাধিক চ্যানেল</span></td>
-            <td><span class="en">Title, Description, Tags, Thumbnail</span><span class="bn">টাইটেল, ডেসক্রিপশন, ট্যাগ, থাম্বনেইল</span></td>
-            <td class="pill-ok"><span class="en">Supported</span><span class="bn">সাপোর্টেড</span></td>
-          </tr>
-          <tr>
-            <td><strong>TikTok</strong></td>
-            <td class="pill-ok"><span class="en">Multiple Accounts</span><span class="bn">একাধিক অ্যাকাউন্ট</span></td>
-            <td><span class="en">Caption, Direct Video Upload</span><span class="bn">ক্যাপশন, সরাসরি ভিডিও আপলোড</span></td>
-            <td class="pill-no"><span class="en">Not Available (API Limit)</span><span class="bn">প্রযোজ্য নয় (API সীমাবদ্ধতা)</span></td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-wrap">
+        <table class="platform-table">
+          <thead>
+            <tr>
+              <th><span class="en">Platform</span><span class="bn">প্ল্যাটফর্ম</span></th>
+              <th><span class="en">Multi-Handle</span><span class="bn">মাল্টি-হ্যান্ডেল</span></th>
+              <th><span class="en">Metadata &amp; Media</span><span class="bn">মেটাডাটা ও মিডিয়া</span></th>
+              <th><span class="en">First Comment</span><span class="bn">ফার্স্ট কমেন্ট</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Facebook</strong></td>
+              <td><span class="tag-ok"><span class="en">Multiple Pages</span><span class="bn">একাধিক পেজ</span></span></td>
+              <td><span class="en">Caption, Video, Custom Thumbnail</span><span class="bn">ক্যাপশন, ভিডিও, কাস্টম থাম্বনেইল</span></td>
+              <td><span class="tag-ok"><span class="en">Supported</span><span class="bn">সাপোর্টেড</span></span></td>
+            </tr>
+            <tr>
+              <td><strong>Instagram</strong></td>
+              <td><span class="tag-ok"><span class="en">Multiple Accounts</span><span class="bn">একাধিক অ্যাকাউন্ট</span></span></td>
+              <td><span class="en">Caption, Reels/Video, Cover Image</span><span class="bn">ক্যাপশন, রিলস/ভিডিও, কভার</span></td>
+              <td><span class="tag-ok"><span class="en">Supported</span><span class="bn">সাপোর্টেড</span></span></td>
+            </tr>
+            <tr>
+              <td><strong>YouTube</strong></td>
+              <td><span class="tag-ok"><span class="en">Multiple Channels</span><span class="bn">একাধিক চ্যানেল</span></span></td>
+              <td><span class="en">Title, Description, Tags, Thumbnail</span><span class="bn">টাইটেল, ডেসক্রিপশন, ট্যাগ, থাম্বনেইল</span></td>
+              <td><span class="tag-ok"><span class="en">Supported</span><span class="bn">সাপোর্টেড</span></span></td>
+            </tr>
+            <tr>
+              <td><strong>TikTok</strong></td>
+              <td><span class="tag-ok"><span class="en">Multiple Accounts</span><span class="bn">একাধিক অ্যাকাউন্ট</span></span></td>
+              <td><span class="en">Caption, Direct Video Upload</span><span class="bn">ক্যাপশন, সরাসরি ভিডিও আপলোড</span></td>
+              <td><span class="tag-no"><span class="en">Not Available (API)</span><span class="bn">প্রযোজ্য নয় (API)</span></span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
   </main>
 
@@ -440,6 +567,19 @@
         btns[i].addEventListener('click', function () {
           applyLang(this.getAttribute('data-set-lang'));
         });
+      }
+      if ('IntersectionObserver' in window) {
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(function (el) { obs.observe(el); });
+      } else {
+        document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('visible'); });
       }
     })();
   </script>
